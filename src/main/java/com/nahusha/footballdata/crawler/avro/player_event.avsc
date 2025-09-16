@@ -1,0 +1,37 @@
+{
+  "namespace": "com.nahusha.footballdata.crawler.dto",
+  "type": "record",
+  "name": "PlayerEvent",
+  "doc": "Avro schema for PlayerEventDto",
+  "fields": [
+    {"name": "eventId", "type": ["null", "string"], "default": null},
+    {"name": "eventType", "type": ["null", "string"], "default": null},
+    {"name": "playerId", "type": ["null", "string"], "default": null},
+    {"name": "name", "type": ["null", "string"], "default": null},
+    {"name": "team", "type": ["null", "string"], "default": null},
+    {"name": "position", "type": ["null", "string"], "default": null},
+    {"name": "league", "type": ["null", "string"], "default": null},
+    {"name": "age", "type": ["null", "int"], "default": null},
+    {"name": "goals", "type": ["null", "int"], "default": null},
+    {"name": "assists", "type": ["null", "int"], "default": null},
+    {"name": "appearances", "type": ["null", "int"], "default": null},
+    {"name": "nationality", "type": ["null", "string"], "default": null},
+    {"name": "marketValue", "type": ["null", "double"], "default": null},
+    {"name": "yellowCards", "type": ["null", "int"], "default": null},
+    {"name": "redCards", "type": ["null", "int"], "default": null},
+    {"name": "rating", "type": ["null", "double"], "default": null},
+    {"name": "season", "type": ["null", "string"], "default": null},
+    {"name": "minutesPlayed", "type": ["null", "int"], "default": null},
+    {"name": "dataSource", "type": ["null", "string"], "default": null},
+    {
+      "name": "crawledAt",
+      "type": ["null", {"type": "long", "logicalType": "timestamp-millis"}],
+      "default": null
+    },
+    {
+      "name": "processedAt",
+      "type": ["null", {"type": "long", "logicalType": "timestamp-millis"}],
+      "default": null
+    }
+  ]
+}

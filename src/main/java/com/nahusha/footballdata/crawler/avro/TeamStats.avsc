@@ -1,0 +1,16 @@
+{
+  "namespace": "com.nahusha.footballdata.crawler.avro",
+  "type": "record",
+  "name": "TeamStats",
+  "fields": [
+    {"name": "teamName", "type": ["null", "string"], "default": null},
+    {"name": "league", "type": ["null", "string"], "default": null},
+    {"name": "totalPlayers", "type": "int", "default": 0},
+    {"name": "totalGoals", "type": "int", "default": 0},
+    {"name": "totalAssists", "type": "int", "default": 0},
+    {"name": "totalAppearances", "type": "int", "default": 0},
+    {"name": "averageAge", "type": "double", "default": 0.0},
+    {"name": "totalMarketValue", "type": "double", "default": 0.0},
+    {"name": "playerNames", "type": {"type": "array", "items": "string"}, "default": []}
+  ]
+}

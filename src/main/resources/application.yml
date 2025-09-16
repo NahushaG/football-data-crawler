@@ -1,0 +1,104 @@
+# application.yml
+spring:
+  application:
+    name: football-crawler-kafka-stream
+  
+  datasource:
+    url: jdbc:h2:file:~/testdb;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: http://localhost:8081
+        auto.register.schemas: true
+        use.latest.version: true
+        acks: all
+        retries: 3
+        batch.size: 16384
+        linger.ms: 5
+        buffer.memory: 33554432
+
+    consumer:
+      group-id: football-data-consumer
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: io.confluent.kafka.serializers.KafkaAvroDeserializer
+        schema.registry.url: http://localhost:8081
+        specific.avro.reader: true
+        enable.auto.commit: false
+        max.poll.records: 500
+    
+    streams:
+      application-id: football-data-processor
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: io.confluent.kafka.streams.serdes.avro.SpecificAvroSerde
+        schema.registry.url: http://localhost:8081
+        num.stream.threads: 2
+        commit.interval.ms: 1000
+        auto.offset.reset: latest
+
+crawler:
+  selenium:
+    driver-path: /usr/local/bin/chromedriver
+    headless: true
+    timeout: 30000
+    delay-between-requests: 2000
+    max-retries: 3
+  
+  kafka:
+    group: football-data-consumer
+    topics:
+      raw-player-data: raw-player-data
+      processed-player-data: processed-player-data
+      player-stats-updates: player-stats-updates
+      crawl-events: crawl-events
+
+  schedule:
+    enabled: true
+    daily-cron: "0 0 2 * * ?"
+    league-interval: 300000 # 5 minutes
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+logging:
+  level:
+    com.football.crawler: DEBUG
+    org.springframework.kafka: INFO
+    org.apache.kafka: INFO
+
+# ------------------- SERVER (OPTIONAL) -------------------
+server:
+  port: 8080
